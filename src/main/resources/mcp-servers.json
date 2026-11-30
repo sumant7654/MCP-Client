@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "spring-ai-mcp": {
+      "command": "/usr/bin/java",
+      "args": [
+        "-jar",
+        "/home/appsec/IdeaProjects/MCP-Server-STDIO/target/MCP-Server-STDIO-0.0.1-SNAPSHOT.jar",
+        "--spring.profiles.active=local"
+      ]
+    },
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "/home/appsec/IdeaProjects/MCP Client:/workspace",
+        "-e",
+        "GIT_CONFIG_COUNT=1",
+        "-e",
+        "GIT_CONFIG_KEY_0=safe.directory",
+        "-e",
+        "GIT_CONFIG_VALUE_0=/workspace",
+        "-e",
+        "GIT_AUTHOR_NAME=Sumanta Kumar Sahoo",
+        "-e",
+        "GIT_AUTHOR_EMAIL=sumant7654@gmail.com",
+        "-e",
+        "GIT_COMMITTER_NAME=Sumanta Kumar Sahoo",
+        "-e",
+        "GIT_COMMITTER_EMAIL=sumant7654@gmail.com",
+        "mcp/git:latest",
+        "--repository",
+        "/workspace"
+      ]
+    }
+  }
+}
