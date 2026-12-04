@@ -33,4 +33,19 @@ public class MCPClientController {
                 .call()
                 .content();
     }
+
+    @GetMapping("/summarize-tickets")
+    public String summarizeTickets(@RequestHeader("username") String username) {
+        ToolCallback[] tools = ToolUtil.selectToolsFor(mcpClients, "spring-ai-mcp-server", null);
+        return chatClient.prompt()
+                .system("""
+                        You orchestrate the 'summarizeTickets' tool. The tool already return a complete,
+                        customer-ready, summary that was generated for this extract request. Return that
+                        tool output to the user EXACTLY as-is: do not rewrite, reformat, shorten, expand, rephrase,
+                        or add any commentary of your own. Your reply must be the verbatim tool response and nothing else.""")
+                .user("Summarize all of the support tickets. My username is "+username)
+                .tools(tools)
+                .call()
+                .content();
+    }
 }
